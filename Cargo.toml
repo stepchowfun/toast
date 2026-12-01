@@ -9,19 +9,19 @@ repository = "https://github.com/stepchowfun/toast"
 license = "MIT"
 
 [dependencies]
-clap = { version = "4.6.8", features = ["derive", "wrap_help"] }
+clap = { version = "4.6.10", features = ["derive", "wrap_help"] }
 colored = "3.1.1"
 dirs = "7.0.0"
-env_logger = "0.11.11"
+env_logger = "0.11.12"
 hex = "0.4.3"
 indicatif = "0.18.6"
 log = "0.4.35"
 serde = { version = "1.0.229", features = ["derive"] }
-sha2 = "0.11.1"
+sha2 = "0.11.3"
 tar = "0.4.46"
 tempfile = "3.27.0"
 typed-path = { version = "0.13.0", features = ["serde"] }
-walkdir = "2.5.0"
+walkdir = "2.5.1"
 yaml_serde = "0.10.7"
 
 [dependencies.ctrlc]

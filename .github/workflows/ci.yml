@@ -83,8 +83,8 @@ jobs:
         #   https://github.com/rust-lang/rustup/issues/2441
         #
         # for more information.
-        rustup toolchain install 1.100.0 --no-self-update # [group:rust_1.100.0]
-        rustup default 1.100.0 # [group:rust_1.100.0]
+        rustup toolchain install 1.100.1 --no-self-update # [group:rust_1.100.1]
+        rustup default 1.100.1 # [group:rust_1.100.1]
 
         # Add the targets.
         rustup target add x86_64-pc-windows-msvc
@@ -124,8 +124,8 @@ jobs:
         set -euxo pipefail
 
         # Install the appropriate version of Rust.
-        rustup toolchain install 1.100.0 # [group:rust_1.100.0]
-        rustup default 1.100.0 # [group:rust_1.100.0]
+        rustup toolchain install 1.100.1 # [group:rust_1.100.1]
+        rustup default 1.100.1 # [group:rust_1.100.1]
 
         # Add the targets.
         rustup target add x86_64-apple-darwin
@@ -214,8 +214,8 @@ jobs:
         set -euxo pipefail
 
         # Install the appropriate version of Rust.
-        rustup toolchain install 1.100.0 # [group:rust_1.100.0]
-        rustup default 1.100.0 # [group:rust_1.100.0]
+        rustup toolchain install 1.100.1 # [group:rust_1.100.1]
+        rustup default 1.100.1 # [group:rust_1.100.1]
 
         # Fetch the program version.
         PKGID="$(cargo pkgid)"
