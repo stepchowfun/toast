@@ -1,8 +1,8 @@
 # Contributing
 
-Thank you for your interest in contributing! You can contribute by filing [issues](https://github.com/stepchowfun/toast/issues) and submitting [pull requests](https://github.com/stepchowfun/toast/pulls). Please observe our [code of conduct](https://github.com/stepchowfun/toast/blob/main/CODE_OF_CONDUCT.md)<!-- [file:CODE_OF_CONDUCT.md] -->.
+Thank you for your interest in contributing! You can [open an issue](https://github.com/stepchowfun/toast/issues) to start a discussion, report a bug, or request a feature. Please observe our [code of conduct](https://github.com/stepchowfun/toast/blob/main/CODE_OF_CONDUCT.md)<!-- [file:CODE_OF_CONDUCT.md] -->.
 
-If you submit a pull request, please ensure your change passes the [GitHub Actions](https://github.com/stepchowfun/toast/actions) CI checks. This will be apparent from the required status check(s) in the pull request.
+Before opening a pull request, please discuss your proposed change with us in an issue. We added this step in 2026 because AI-generated pull requests were taking more time to review than we could spare.
 
 ## Rust style guide
 
