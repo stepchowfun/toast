@@ -1,10 +1,11 @@
+// Import the filesystem and process APIs for staging Docker container files.
 use crate::{failure, failure::Failure, format::CodeStr, spinner::spin, toastfile::MappingPath};
 use log::debug;
 use std::{
     collections::HashMap,
     convert::TryFrom,
     env::current_dir,
-    fs::{Metadata, copy, create_dir_all, rename, symlink_metadata},
+    fs::{copy, create_dir_all, rename},
     io,
     io::Read,
     path::Path,
@@ -17,7 +18,7 @@ use std::{
 };
 use tempfile::tempdir;
 use typed_path::{UnixPath, UnixPathBuf};
-use walkdir::WalkDir;
+use walkdir::{Metadata, WalkDir, symlink_metadata};
 
 #[cfg(unix)]
 use std::fs::read_link;
@@ -322,8 +323,8 @@ pub fn copy_from_container(
 
         // Determine what we got from the container.
         if intermediate_metadata.is_dir() {
-            // It's a directory. Traverse it.
-            for entry in WalkDir::new(&intermediate) {
+            // Traverse the directory with at most ten directory handles open.
+            for entry in WalkDir::new(&intermediate).max_open(10) {
                 // If we run into an error traversing the filesystem, report it.
                 let entry = entry.map_err(failure::system(format!(
                     "Unable to traverse directory {}.",

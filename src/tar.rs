@@ -1,9 +1,10 @@
+// Import the filesystem and tar APIs for packaging task inputs.
 use crate::{cache, cache::CryptoHash, failure, failure::Failure, format::CodeStr, spinner::spin};
 use sha2::{Digest, Sha256};
 use std::{
     collections::HashSet,
     convert::TryFrom,
-    fs::{File, Metadata, read_link, symlink_metadata},
+    fs::{File, read_link},
     io::{Read, Seek, Write, empty},
     path::Path,
     sync::{
@@ -13,7 +14,7 @@ use std::{
 };
 use tar::{Builder, EntryType, Header};
 use typed_path::{UnixPath, UnixPathBuf};
-use walkdir::WalkDir;
+use walkdir::{Metadata, WalkDir, symlink_metadata};
 
 // To help keep track of the various types of paths, we will adopt the following variable suffixes:
 //
@@ -24,8 +25,9 @@ use walkdir::WalkDir;
 //   - `_cd`: Absolute or relative to the current working directory (e.g., `../foo.txt`)
 //   - `_rsd`: Relative to the source directory (e.g., `foo.txt`)
 
+// Use Unix permissions to preserve executable inputs in the archive.
 #[cfg(unix)]
-use std::os::unix::fs::PermissionsExt;
+use walkdir::os::unix::PermissionsExt;
 
 // Number of bytes to read from a file at a time
 const FILE_READ_BUFFER_SIZE: usize = 1_048_576;
@@ -328,8 +330,8 @@ pub fn create<W: Write + Seek>(
 
         // Check what type of filesystem object the path corresponds to.
         if input_path_metadata.is_dir() {
-            // It's a directory. Traverse it.
-            let mut iterator = WalkDir::new(&input_path_cd).into_iter();
+            // Traverse the directory with at most ten directory handles open.
+            let mut iterator = WalkDir::new(&input_path_cd).max_open(10).into_iter();
             loop {
                 // If the user wants to stop the operation, quit now.
                 if interrupted.load(Ordering::SeqCst) {
