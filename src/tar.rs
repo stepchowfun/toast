@@ -1,4 +1,3 @@
-// Import the filesystem and tar APIs for packaging task inputs.
 use crate::{cache, cache::CryptoHash, failure, failure::Failure, format::CodeStr, spinner::spin};
 use sha2::{Digest, Sha256};
 use std::{
