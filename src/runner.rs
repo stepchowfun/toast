@@ -44,7 +44,7 @@ impl Drop for Context {
 #[expect(clippy::too_many_lines)]
 pub fn run(
     settings: &super::Settings,
-    environment: &HashMap<String, String>,
+    task_environment: &HashMap<String, String>,
     interrupted: &Arc<AtomicBool>,
     active_containers: &Arc<Mutex<HashSet<String>>>,
     toastfile: &Toastfile,
@@ -105,7 +105,7 @@ pub fn run(
         toastfile,
         task,
         &input_files_hash,
-        environment,
+        task_environment,
     );
 
     // If we need to return the same image as the one that was passed in, we should be careful to
@@ -113,13 +113,6 @@ pub fn run(
     // be dropped at the end of this function, which may delete the image that we need to return.
     // This variable will be used to determine whether that situation applies.
     let context_unchanged = image == context.image;
-
-    // Construct the environment.
-    let mut task_environment = HashMap::<String, String>::new();
-    for variable in task.environment.keys() {
-        // [ref:environment_valid]
-        task_environment.insert(variable.clone(), environment[variable].clone());
-    }
 
     // Check the cache, if applicable.
     let mut cached = false;
@@ -154,7 +147,7 @@ pub fn run(
                 &settings.docker_cli,
                 &image,
                 &toastfile_dir,
-                &task_environment,
+                task_environment,
                 &task.mount_paths,
                 task.mount_readonly,
                 &task.ports,
@@ -221,7 +214,7 @@ pub fn run(
             &settings.docker_cli,
             &context.image,
             &toastfile_dir,
-            &task_environment,
+            task_environment,
             &task.mount_paths,
             task.mount_readonly,
             &task.ports,

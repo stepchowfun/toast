@@ -419,7 +419,7 @@ fn get_roots<'a>(
 fn fetch_environment(
     schedule: &[&str],
     tasks: &HashMap<String, toastfile::Task>,
-) -> Result<HashMap<String, String>, Failure> {
+) -> Result<HashMap<String, HashMap<String, String>>, Failure> {
     let mut env = HashMap::new();
     let mut violations = HashMap::new();
 
@@ -427,7 +427,7 @@ fn fetch_environment(
         match toastfile::environment(&tasks[*task]) {
             // [ref:tasks_valid]
             Ok(env_for_task) => {
-                env.extend(env_for_task);
+                env.insert((*task).to_owned(), env_for_task);
             }
             Err(vars) => {
                 violations.insert((*task).to_owned(), vars);
@@ -472,7 +472,7 @@ fn run_tasks(
     schedule: &[&str],
     settings: &Settings,
     toastfile: &toastfile::Toastfile,
-    environment: &HashMap<String, String>,
+    environment: &HashMap<String, HashMap<String, String>>,
     need_context: bool,
     interrupted: &Arc<AtomicBool>,
     active_containers: &Arc<Mutex<HashSet<String>>>,
@@ -518,7 +518,7 @@ fn run_tasks(
         info!("Running task {}\u{2026}", task_name.code_str());
         let (result, new_context) = runner::run(
             settings,
-            environment,
+            &environment[*task_name], // [ref:environment_valid]
             interrupted,
             active_containers,
             toastfile,
@@ -672,30 +672,23 @@ fn entry() -> Result<(), Failure> {
         let (task_environment, location, mount_paths, mount_readonly, ports, user, extra_args) =
             if let Some(last_task) = last_task {
                 // Get the data for the last task.
-                let last_task = &toastfile.tasks[&last_task]; // [ref:tasks_valid]
-
-                // Prepare the environment.
-                let mut task_environment = HashMap::<String, String>::new();
-                for variable in last_task.environment.keys() {
-                    // [ref:environment_valid]
-                    task_environment.insert(variable.clone(), environment[variable].clone());
-                }
+                let task = &toastfile.tasks[&last_task]; // [ref:tasks_valid]
 
                 // Use the settings from the last task.
                 (
-                    task_environment,
-                    location(&toastfile, last_task),
-                    last_task.mount_paths.clone(),
-                    last_task.mount_readonly,
-                    last_task.ports.clone(),
-                    user(&toastfile, last_task),
-                    last_task.extra_docker_arguments.clone(),
+                    &environment[&last_task], // [ref:environment_valid]
+                    location(&toastfile, task),
+                    task.mount_paths.clone(),
+                    task.mount_readonly,
+                    task.ports.clone(),
+                    user(&toastfile, task),
+                    task.extra_docker_arguments.clone(),
                 )
             } else {
                 // There is no last task, so the context will be the base image. Use default
                 // settings.
                 (
-                    HashMap::default(),            // [ref:default_environment]
+                    &HashMap::default(),           // [ref:default_environment]
                     UnixPath::new("/").to_owned(), // `toastfile::DEFAULT_LOCATION` might not exist.
                     Vec::default(),                // [ref:default_mount_paths]
                     default_task_mount_readonly(),
@@ -714,7 +707,7 @@ fn entry() -> Result<(), Failure> {
             &settings.docker_cli,
             &context.unwrap().image, // Safe due to [ref:spawn_shell_requires_context].
             &toastfile_dir,
-            &task_environment,
+            task_environment,
             &location,
             &mount_paths,
             mount_readonly,
