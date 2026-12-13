@@ -1,0 +1,12 @@
+image: debian
+tasks:
+  first:
+    environment:
+      TOAST_TEST_ENVIRONMENT: first
+    command: test "$TOAST_TEST_ENVIRONMENT" = first
+  second:
+    dependencies:
+      - first
+    environment:
+      TOAST_TEST_ENVIRONMENT: second
+    command: test "$TOAST_TEST_ENVIRONMENT" = second
