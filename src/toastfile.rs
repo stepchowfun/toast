@@ -295,7 +295,7 @@ fn check_dependencies<'a>(toastfile: &'a Toastfile) -> Result<(), Failure> {
         .as_ref()
         .is_none_or(|default| toastfile.tasks.contains_key(default));
 
-    // Map from task to vector of invalid dependencies.
+    // Map from task to vector of invalid dependencies
     let mut violations: HashMap<String, Vec<String>> = HashMap::new();
 
     // Scan for invalid dependencies [tag:task_valid].
