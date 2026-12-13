@@ -128,12 +128,14 @@ tasks:
       mv Cargo.toml.og Cargo.toml
 
       # Ask Cargo to build the project in order to fetch the dependencies. The placeholder doesn't
-      # use them, so allow the resulting unused-dependency warnings, which would otherwise be denied
-      # [ref:deny_cargo_warnings].
-      export CARGO_BUILD_WARNINGS=warn
+      # use them, so allow unused dependencies for these builds only. Other warnings are still
+      # denied [ref:deny_cargo_warnings].
+      cp Cargo.toml Cargo.toml.og
+      printf '\n[lints.cargo]\nunused_dependencies = "allow"\n' >> Cargo.toml
       cargo-online build
       cargo-online build --release
       cargo-online clippy --all-features --all-targets --workspace
+      mv Cargo.toml.og Cargo.toml
 
       # Delete the build artifacts for the placeholder package while keeping the dependencies.
       cargo-offline clean --package toast
