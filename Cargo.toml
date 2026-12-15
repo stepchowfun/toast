@@ -7,6 +7,7 @@ documentation = "https://github.com/stepchowfun/toast"
 readme = "README.md"
 repository = "https://github.com/stepchowfun/toast"
 license = "MIT"
+keywords = ["container", "docker"]
 
 [dependencies]
 clap = { version = "4.6.10", features = ["derive", "wrap_help"] }
