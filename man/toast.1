@@ -1,0 +1,115 @@
+.TH TOAST 1 "December 17, 2026" "Toast"
+.SH NAME
+toast \- run tasks in Docker containers
+.SH SYNOPSIS
+.B toast
+.RI [ OPTIONS ]
+.RI [ TASKS ]...
+.SH DESCRIPTION
+.B toast
+reads a YAML file called a toastfile and runs the selected tasks and their
+dependencies in containers.
+Each task runs after its dependencies.
+Toast can reuse cached Docker images to skip work when inputs are unchanged.
+.PP
+Select tasks by name on the command line or with
+.BR \-\-force .
+If you select no tasks, Toast runs the default task defined in the toastfile.
+If there is no default, Toast runs all tasks.
+.SH OPTIONS
+Command-line options override the configuration file.
+For each
+.I BOOL
+argument, use true or yes to enable the option and false or no to disable it.
+Values are case-insensitive.
+.TP
+.BR \-f ", " \-\-file " " \fIPATH\fR
+Read the toastfile at
+.I PATH
+instead of searching for one.
+.TP
+.BR \-c ", " \-\-config\-file " " \fIPATH\fR
+Read configuration settings from
+.IR PATH .
+.TP
+.BR \-o ", " \-\-output\-dir " " \fIPATH\fR
+Copy task outputs to
+.IR PATH .
+The default is the directory containing the toastfile.
+.TP
+.BI \-\-read\-local\-cache " BOOL"
+Look for cached images locally (default yes).
+.TP
+.BI \-\-write\-local\-cache " BOOL"
+Save cached images locally (default yes).
+.TP
+.BI \-\-read\-remote\-cache " BOOL"
+Pull cached images from a Docker registry (default no).
+.TP
+.BI \-\-write\-remote\-cache " BOOL"
+Push cached images to a Docker registry (default no).
+.TP
+.BR \-r ", " \-\-docker\-repo " " \fIREPO\fR
+Use the Docker repository
+.I REPO
+for caching (default toast).
+.TP
+.BI \-\-docker\-cli " CLI"
+Use
+.I CLI
+as the Docker executable (default docker).
+.TP
+.BR \-l ", " \-\-list
+List tasks that have a description and exit.
+.TP
+.BR \-s ", " \-\-shell
+Open a shell in a container after the tasks finish, even if a task fails.
+.TP
+.BI \-\-force " TASK"
+Run
+.I TASK
+even if it is cached.
+Toast disables cache reads and writes for this task and all subsequent tasks
+in the schedule.
+Repeat this option to force multiple tasks.
+.TP
+.B \-\-force\-all
+Pull the base image and run every task in the schedule without caching.
+.TP
+.BR \-h ", " \-\-help
+Print help and exit.
+.TP
+.BR \-v ", " \-\-version
+Print the version and exit.
+.SH FILES
+.TP
+.I toast.yml
+Toast searches for the toastfile in the working directory and then in each
+parent directory.
+Relative paths in the toastfile are relative to its directory.
+.TP
+.I "$HOME/Library/Application Support/toast/toast.yml"
+Default configuration file on macOS.
+.TP
+.I $XDG_CONFIG_HOME/toast/toast.yml
+Default configuration file on other Unix systems.
+If XDG_CONFIG_HOME is unset or is not an absolute path, Toast uses
+.IR $HOME/.config/toast/toast.yml .
+.SH EXAMPLES
+List tasks with descriptions in the current project.
+.PP
+.B toast \-\-list
+.PP
+Run the test and lint tasks and their dependencies in the Toast repository.
+.PP
+.B toast test lint
+.PP
+Rerun the test task and open a shell to inspect the result.
+.PP
+.B toast \-\-force test \-\-shell
+.SH SEE ALSO
+.BR docker (1)
+.PP
+Toast documentation and toastfile reference
+.br
+https://github.com/stepchowfun/toast
