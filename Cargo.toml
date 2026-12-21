@@ -1,6 +1,6 @@
 [package]
 name = "toast"
-version = "0.48.1"
+version = "0.48.2"
 edition = "2024"
 description = "Containerize your development and continuous integration environments."
 documentation = "https://github.com/stepchowfun/toast"

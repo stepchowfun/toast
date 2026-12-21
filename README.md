@@ -433,15 +433,6 @@ The same command can be used again to update to the latest version.
 
 If you prefer not to use this installation method, you can download the binary from the [latest release](https://github.com/stepchowfun/toast/releases/latest), make it executable (e.g., with `chmod`), and place it in some directory in your [`PATH`](https://en.wikipedia.org/wiki/PATH_\(variable\)) (e.g., `/usr/local/bin`).
 
-From the root of the Toast repository, preview the [manual page](https://github.com/stepchowfun/toast/blob/main/man/toast.1)<!-- [file:man/toast.1] --> with `man ./man/toast.1`. To install it for your user, run:
-
-```sh
-mkdir -p "$HOME/.local/share/man/man1"
-cp man/toast.1 "$HOME/.local/share/man/man1/"
-```
-
-If `man toast` can't find the page, add `$HOME/.local/share/man` to your `MANPATH`.
-
 ### Installation on Windows
 
 If you're running Windows, download the binary from the [latest release](https://github.com/stepchowfun/toast/releases/latest) and rename it to `toast` (or `toast.exe` if you have file extensions visible). Create a directory called `Toast` in your `%PROGRAMFILES%` directory (e.g., `C:\Program Files\Toast`), and place the renamed binary in there. Then, in the "Advanced" tab of the "System Properties" section of Control Panel, click on "Environment Variables..." and add the full path to the new `Toast` directory to the `PATH` variable under "System variables". Note that the `Program Files` directory might have a different name if Windows is configured for a language other than English.
