@@ -77,7 +77,7 @@
     MAN_SOURCE=''
   fi
 
-  # Make it executable.
+  # Make the binary executable.
   chmod a+x "$BIN_SOURCE" || fail 'There was an error setting the permissions for the binary.'
 
   # Make new installation directories traversable and preserve the modes of existing directories.
