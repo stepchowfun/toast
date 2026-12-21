@@ -80,7 +80,7 @@
   fi
 
   # Make the binary executable.
-  chmod a+x "$BIN_SOURCE" || fail 'There was an error setting the permissions for the binary.'
+  chmod 0755 "$BIN_SOURCE" || fail 'There was an error setting the permissions for the binary.'
 
   # Make new installation directories traversable and preserve the modes of existing directories.
   (umask 022 && sudo_if_needed mkdir -p "$BIN_DIRECTORY") ||
