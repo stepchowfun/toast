@@ -72,7 +72,9 @@
   curl "$RELEASE_URL/$BIN_FILENAME" -o "$BIN_SOURCE" -LSf || fail 'There was an error downloading the binary.'
 
   # The release includes a manual page starting with v0.48.2.
-  if ! MAN_STATUS=$(curl "$RELEASE_URL/toast.1" -o "$MAN_SOURCE" -Lsf -w '%{http_code}'); then
+  if MAN_STATUS=$(curl "$RELEASE_URL/toast.1" -o "$MAN_SOURCE" -Lsf -w '%{http_code}'); then
+    chmod 0644 "$MAN_SOURCE" || fail 'There was an error setting the permissions for the manual page.'
+  else
     [ "$MAN_STATUS" = 404 ] || fail "Unable to download the manual page from $RELEASE_URL/toast.1."
     MAN_SOURCE=''
   fi
@@ -92,7 +94,7 @@
   sudo_if_needed mv -f "$BIN_SOURCE" "$BIN_DESTINATION" ||
     fail "Unable to install the binary at $BIN_DESTINATION."
   if [ -n "$MAN_SOURCE" ]; then
-    sudo_if_needed install -m 0644 "$MAN_SOURCE" "$MAN_DIRECTORY/" ||
+    sudo_if_needed mv -f "$MAN_SOURCE" "$MAN_DIRECTORY/" ||
       fail "Unable to install the manual page at $MAN_DESTINATION."
   fi
 
