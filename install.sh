@@ -47,9 +47,9 @@
     exit 1
   }
 
-  # Try the current user's permissions first. Keep the installer pipe out of sudo's stdin.
+  # Try the current user's permissions before asking sudo to retry.
   sudo_if_needed() {
-    "$@" 2> /dev/null || sudo "$@" < /dev/null
+    "$@" 2> /dev/null || sudo "$@"
   }
 
   # Fail if there is no pre-built binary for this platform.
