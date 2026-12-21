@@ -71,16 +71,10 @@
   fi
   curl "$RELEASE_URL/$BIN_FILENAME" -o "$BIN_SOURCE" -LSf || fail 'There was an error downloading the binary.'
 
-  # Use the repository page while v0.48.1 is the latest release. Older pinned versions have no page.
+  # The release includes a manual page starting with v0.48.2.
   if ! MAN_STATUS=$(curl "$RELEASE_URL/toast.1" -o "$MAN_SOURCE" -Lsf -w '%{http_code}'); then
-    case "${VERSION:-}:$MAN_STATUS" in
-      :404 | 0.48.1:404)
-        curl 'https://raw.githubusercontent.com/stepchowfun/toast/main/man/toast.1' \
-          -o "$MAN_SOURCE" -LSf || fail 'There was an error downloading the manual page.'
-        ;;
-      *:404) MAN_SOURCE='' ;;
-      *) fail "Unable to download the manual page from $RELEASE_URL/toast.1." ;;
-    esac
+    [ "$MAN_STATUS" = 404 ] || fail "Unable to download the manual page from $RELEASE_URL/toast.1."
+    MAN_SOURCE=''
   fi
 
   # Make it executable.
