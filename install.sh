@@ -100,11 +100,12 @@
 
   # If SELinux is installed, apply the default security context to the installed files.
   if command -v restorecon > /dev/null 2>&1; then
-    set -- "$BIN_DESTINATION"
+    sudo_if_needed restorecon "$BIN_DESTINATION" ||
+      fail 'Failed to set SELinux attributes on the binary.'
     if [ -n "$MAN_SOURCE" ]; then
-      set -- "$@" "$MAN_DESTINATION"
+      sudo_if_needed restorecon "$MAN_DESTINATION" ||
+        fail 'Failed to set SELinux attributes on the manual page.'
     fi
-    sudo_if_needed restorecon "$@" || fail 'Failed to set SELinux attributes on the installed files.'
   fi
 
   # Let the user know if the installation was successful.
