@@ -17,6 +17,7 @@
     bin | */bin) MAN_DIRECTORY="$(dirname "$BIN_DIRECTORY")/share/man/man1" ;;
     *) MAN_DIRECTORY="$BIN_DIRECTORY/man/man1" ;;
   esac
+  MAN_DESTINATION="$MAN_DIRECTORY/toast.1"
 
   # Determine which binary to download.
   BIN_FILENAME=''
@@ -98,14 +99,14 @@
     fail "Unable to install the binary at $BIN_DESTINATION."
   if [ -n "$MAN_SOURCE" ]; then
     sudo_if_needed install -m 0644 "$MAN_SOURCE" "$MAN_DIRECTORY/" ||
-      fail "Unable to install the manual page at $MAN_DIRECTORY/toast.1."
+      fail "Unable to install the manual page at $MAN_DESTINATION."
   fi
 
   # If SELinux is installed, apply the default security context to the installed files.
   if command -v restorecon > /dev/null 2>&1; then
     set -- "$BIN_DESTINATION"
     if [ -n "$MAN_SOURCE" ]; then
-      set -- "$@" "$MAN_DIRECTORY/toast.1"
+      set -- "$@" "$MAN_DESTINATION"
     fi
     sudo_if_needed restorecon "$@" || fail 'Failed to set SELinux attributes on the installed files.'
   fi
