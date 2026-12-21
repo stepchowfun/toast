@@ -20,25 +20,25 @@
   MAN_DESTINATION="$MAN_DIRECTORY/toast.1"
 
   # Determine which binary to download.
-  BIN_FILENAME=''
+  BIN_SOURCE_FILENAME=''
   if uname -a | grep -qi 'x86_64.*GNU/Linux'; then
     echo 'x86-64 GNU Linux detected.'
-    BIN_FILENAME=toast-x86_64-unknown-linux-gnu
+    BIN_SOURCE_FILENAME=toast-x86_64-unknown-linux-gnu
   elif uname -a | grep -qi 'x86_64.*Linux'; then
     echo 'x86-64 non-GNU Linux detected.'
-    BIN_FILENAME=toast-x86_64-unknown-linux-musl
+    BIN_SOURCE_FILENAME=toast-x86_64-unknown-linux-musl
   elif uname -a | grep -qi 'aarch64.*GNU/Linux'; then
     echo 'AArch64 GNU Linux detected.'
-    BIN_FILENAME=toast-aarch64-unknown-linux-gnu
+    BIN_SOURCE_FILENAME=toast-aarch64-unknown-linux-gnu
   elif uname -a | grep -qi 'aarch64.*Linux'; then
     echo 'AArch64 non-GNU Linux detected.'
-    BIN_FILENAME=toast-aarch64-unknown-linux-musl
+    BIN_SOURCE_FILENAME=toast-aarch64-unknown-linux-musl
   elif uname -a | grep -qi 'Darwin.*x86_64'; then
     echo 'x86-64 macOS detected.'
-    BIN_FILENAME=toast-x86_64-apple-darwin
+    BIN_SOURCE_FILENAME=toast-x86_64-apple-darwin
   elif uname -a | grep -qi 'Darwin.*arm64'; then
     echo 'AArch64 macOS detected.'
-    BIN_FILENAME=toast-aarch64-apple-darwin
+    BIN_SOURCE_FILENAME=toast-aarch64-apple-darwin
   fi
 
   # Report installation errors.
@@ -53,14 +53,14 @@
   }
 
   # Fail if there is no pre-built binary for this platform.
-  if [ -z "$BIN_FILENAME" ]; then
+  if [ -z "$BIN_SOURCE_FILENAME" ]; then
     fail 'Unfortunately, there is no pre-built binary for this platform.'
   fi
 
   # Stage the downloads and clean up on exit.
   TEMPDIR=$(mktemp -d /tmp/toast.XXXXXXXX) || fail 'Unable to create a temporary directory.'
   trap 'rm -rf "$TEMPDIR"' EXIT
-  BIN_SOURCE="$TEMPDIR/$BIN_FILENAME"
+  BIN_SOURCE="$TEMPDIR/$BIN_SOURCE_FILENAME"
   MAN_SOURCE="$TEMPDIR/toast.1"
 
   # Download the requested version, or the latest published version by default.
@@ -69,7 +69,7 @@
   else
     RELEASE_URL='https://github.com/stepchowfun/toast/releases/latest/download'
   fi
-  curl "$RELEASE_URL/$BIN_FILENAME" -o "$BIN_SOURCE" -LSf || fail 'There was an error downloading the binary.'
+  curl "$RELEASE_URL/$BIN_SOURCE_FILENAME" -o "$BIN_SOURCE" -LSf || fail 'There was an error downloading the binary.'
 
   # Make the binary executable.
   chmod 0755 "$BIN_SOURCE" || fail 'There was an error setting the permissions for the binary.'
