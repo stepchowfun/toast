@@ -47,7 +47,7 @@
   }
 
   # Try the current user's permissions before asking sudo to retry.
-  install_with_sudo() {
+  sudo_if_needed() {
     "$@" 2> /dev/null || sudo "$@"
   }
 
@@ -86,18 +86,18 @@
   chmod a+x "$SOURCE" || fail 'There was an error setting the permissions for the binary.'
 
   # Make new installation directories traversable and preserve the modes of existing directories.
-  (umask 022 && install_with_sudo mkdir -p "$BIN_DIRECTORY") ||
+  (umask 022 && sudo_if_needed mkdir -p "$BIN_DIRECTORY") ||
     fail "Unable to create the binary directory at $BIN_DIRECTORY."
   if [ -n "$MAN_SOURCE" ]; then
-    (umask 022 && install_with_sudo mkdir -p "$MAN_DIRECTORY") ||
+    (umask 022 && sudo_if_needed mkdir -p "$MAN_DIRECTORY") ||
       fail "Unable to create the manual directory at $MAN_DIRECTORY."
   fi
 
   # Install the binary and the non-executable manual page.
-  install_with_sudo mv -f "$SOURCE" "$DESTINATION" ||
+  sudo_if_needed mv -f "$SOURCE" "$DESTINATION" ||
     fail "Unable to install the binary at $DESTINATION."
   if [ -n "$MAN_SOURCE" ]; then
-    install_with_sudo install -m 0644 "$MAN_SOURCE" "$MAN_DIRECTORY/" ||
+    sudo_if_needed install -m 0644 "$MAN_SOURCE" "$MAN_DIRECTORY/" ||
       fail "Unable to install the manual page at $MAN_DIRECTORY/toast.1."
   fi
 
@@ -107,7 +107,7 @@
     if [ -n "$MAN_SOURCE" ]; then
       set -- "$@" "$MAN_DIRECTORY/toast.1"
     fi
-    install_with_sudo restorecon "$@" || fail 'Failed to set SELinux attributes on the installed files.'
+    sudo_if_needed restorecon "$@" || fail 'Failed to set SELinux attributes on the installed files.'
   fi
 
   # Let the user know if the installation was successful.
