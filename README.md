@@ -429,18 +429,9 @@ If you're running macOS or Linux, you can install Toast with this command:
 curl https://raw.githubusercontent.com/stepchowfun/toast/main/install.sh -LSfs | sh
 ```
 
-The same command can be used again to update to the latest version.
+The installer also makes the manual page available through `man toast`. The same command can be used again to update to the latest version.
 
 If you prefer not to use this installation method, you can download the binary from the [latest release](https://github.com/stepchowfun/toast/releases/latest), make it executable (e.g., with `chmod`), and place it in some directory in your [`PATH`](https://en.wikipedia.org/wiki/PATH_\(variable\)) (e.g., `/usr/local/bin`).
-
-From the root of the Toast repository, preview the [manual page](https://github.com/stepchowfun/toast/blob/main/man/toast.1)<!-- [file:man/toast.1] --> with `man ./man/toast.1`. To install it for your user, run:
-
-```sh
-mkdir -p "$HOME/.local/share/man/man1"
-cp man/toast.1 "$HOME/.local/share/man/man1/"
-```
-
-If `man toast` can't find the page, add `$HOME/.local/share/man` to your `MANPATH`.
 
 ### Installation on Windows
 

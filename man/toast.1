@@ -8,7 +8,7 @@ toast \- run tasks in Docker containers
 .SH DESCRIPTION
 .B toast
 reads a YAML file called a toastfile and runs the selected tasks and their
-dependencies in containers.
+dependencies in Linux containers using Docker.
 Each task runs after its dependencies.
 Toast can reuse cached Docker images to skip work when inputs are unchanged.
 .PP
@@ -29,8 +29,9 @@ Read the toastfile at
 instead of searching for one.
 .TP
 .BR \-c ", " \-\-config\-file " " \fIPATH\fR
-Read configuration settings from
+Read YAML configuration settings from
 .IR PATH .
+Toast uses defaults if it cannot read the file.
 .TP
 .BR \-o ", " \-\-output\-dir " " \fIPATH\fR
 Copy task outputs to
@@ -63,7 +64,9 @@ as the Docker executable (default docker).
 List tasks that have a description and exit.
 .TP
 .BR \-s ", " \-\-shell
-Open a shell in a container after the tasks finish, even if a task fails.
+Open a shell in the last task's container environment, even if its command
+fails.
+If there are no tasks to run, open a shell in the base image.
 .TP
 .BI \-\-force " TASK"
 Run
@@ -74,7 +77,8 @@ in the schedule.
 Repeat this option to force multiple tasks.
 .TP
 .B \-\-force\-all
-Pull the base image and run every task in the schedule without caching.
+Pull the base image before the first scheduled task and run the entire
+schedule without caching.
 .TP
 .BR \-h ", " \-\-help
 Print help and exit.
@@ -86,7 +90,9 @@ Print the version and exit.
 .I toast.yml
 Toast searches for the toastfile in the working directory and then in each
 parent directory.
-Relative paths in the toastfile are relative to its directory.
+Relative input paths and host mount paths are resolved from the toastfile's
+directory.
+Output paths use that directory by default.
 .TP
 .I "$HOME/Library/Application Support/toast/toast.yml"
 Default configuration file on macOS.

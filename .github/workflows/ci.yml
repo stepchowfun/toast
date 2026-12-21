@@ -262,7 +262,8 @@ jobs:
           'artifacts/toast-x86_64-apple-darwin' \
           'artifacts/toast-aarch64-apple-darwin' \
           'artifacts/toast-x86_64-pc-windows-msvc.exe' \
-          'artifacts/toast-aarch64-pc-windows-msvc.exe'
+          'artifacts/toast-aarch64-pc-windows-msvc.exe' \
+          'man/toast.1'
         echo "Created release v$VERSION."
     - uses: stepchowfun/toast/.github/actions/toast@main
       with:
