@@ -88,7 +88,7 @@
       fail "Unable to create the manual directory at $MAN_DIRECTORY."
   fi
 
-  # Install the binary and the non-executable manual page.
+  # Install the binary and the manual page.
   sudo_if_needed mv -f "$BIN_SOURCE" "$BIN_DESTINATION" ||
     fail "Unable to install the binary at $BIN_DESTINATION."
   if [ -n "$MAN_SOURCE" ]; then
